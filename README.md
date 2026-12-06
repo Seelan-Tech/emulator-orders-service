@@ -113,3 +113,8 @@ Continuous integration runs `./gradlew build` on every pull request.
 - Only S3 and SQS are used here. The emulator and the console cover many more services.
 - Other containers cannot call the emulator by network name, because its certificate only names `localhost`, `127.0.0.1`
   and `::1`. See the library's README for details.
+
+## License
+
+[MIT](LICENSE), copyright Seelan Technologies LLC. This is a demo. The AWS Emulator and Emulator Console are separate
+projects with their own licenses; this repository does not contain them. Not affiliated with AWS.
