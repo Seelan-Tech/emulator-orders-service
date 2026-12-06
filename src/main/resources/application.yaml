@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: emulator-orders-service
+app:
+  aws:
+    region: us-east-1
+  orders:
+    bucket: orders
+    queue: order-events
