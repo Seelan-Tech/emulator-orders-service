@@ -2,7 +2,7 @@
 
 A small Spring Boot service that shows how to **integration-test against a real AWS Emulator with Testcontainers**, and
 how to **watch that test emulator in [Emulator Console](https://github.com/Seelan-Tech/emulator-console)** while the
-test or the app runs. Not affiliated with AWS.
+test or the app runs. The console is optional; everything else needs only Docker. Not affiliated with AWS.
 
 It is a demo, not a template to ship: the service is deliberately tiny so the testing setup is the thing to read.
 
@@ -54,14 +54,15 @@ curl localhost:8080/orders/<id from the answer>
 
 Stop it with Ctrl+C. The emulator goes with it, so every run starts empty.
 
-## Watch it in Emulator Console
+## Watch it in Emulator Console (optional)
 
-Start the console next to your Docker daemon:
+Everything above works without the console. Add it when you want to see what a test did: browse the bucket, the queue
+and the message flow while a breakpoint holds the test.
+
+Start a console. [`compose.yaml`](compose.yaml) runs just the console, with no emulator, because the tests start their own:
 
 ```sh
-git clone https://github.com/Seelan-Tech/emulator-console.git
-cd emulator-console
-docker compose up -d --build
+docker compose up -d      # http://127.0.0.1:3000, or CONSOLE_PORT=3100 docker compose up -d
 ```
 
 Then tell the service where it is. The same variable works for the app and for the tests:
@@ -73,7 +74,11 @@ EMULATOR_CONSOLE_URL=http://127.0.0.1:3000 ./gradlew test
 
 Open <http://127.0.0.1:3000>. A target named `Test emulator <container id>` appears, with this run's credentials and
 certificate already filled in, and disappears when the emulator stops. To inspect a test, set the variable in your IDE's
-run configuration and put a breakpoint after the call you want to look at.
+run configuration and put a breakpoint after the call you want to look at. Stop the console with `docker compose down`.
+
+Already running Emulator Console some other way? Point `EMULATOR_CONSOLE_URL` at it instead and skip `compose.yaml`; the
+test emulator is added beside your own targets. The [console's repository](https://github.com/Seelan-Tech/emulator-console)
+has its full stack, with a long-lived emulator, and its documentation.
 
 Only a console on `localhost` is accepted, and if none answers the test carries on and logs a warning.
 
@@ -85,6 +90,7 @@ Only a console on `localhost` is accepted, and if none answers the test carries 
 | `src/test/java/com/seelantech/orders/EmulatorConfig.java` | The Testcontainers setup, which is the part to copy |
 | `src/test/java/com/seelantech/orders/OrdersApiTest.java` | End-to-end tests through HTTP, S3 and SQS |
 | `src/test/java/com/seelantech/orders/TestOrdersApplication.java` | Entry point behind `bootTestRun` |
+| `compose.yaml` | Optional: Emulator Console on its own |
 
 ## Versions
 
