@@ -9,7 +9,7 @@ name: emulator-orders-service
 
 services:
   console:
-    image: ghcr.io/seelan-tech/emulator-console:0.5.0-rc.1
+    image: ghcr.io/seelan-tech/emulator-console:0.5.0
     environment:
       # Encrypts target secrets at rest. This one is for the demo only: use your own for anything you keep.
       APP_SECRET: demo-only-secret-0123456789-abcdefghijklmnop
