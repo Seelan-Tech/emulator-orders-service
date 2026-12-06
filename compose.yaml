@@ -1,0 +1,18 @@
+# Optional: Emulator Console on its own, to watch the test emulator while a test or the app runs.
+#
+#   docker compose up -d       console at http://127.0.0.1:3000 (CONSOLE_PORT=3100 to use another port)
+#   docker compose down        stop it
+#
+# There is no emulator here: the tests start their own. The full console stack, with a long-lived emulator,
+# is in https://github.com/Seelan-Tech/emulator-console
+name: emulator-orders-service
+
+services:
+  console:
+    image: ghcr.io/seelan-tech/emulator-console:0.5.0-rc.1
+    environment:
+      # Encrypts target secrets at rest. This one is for the demo only: use your own for anything you keep.
+      APP_SECRET: demo-only-secret-0123456789-abcdefghijklmnop
+    # The console is for your own machine: publish on loopback only.
+    ports:
+      - "127.0.0.1:${CONSOLE_PORT:-3000}:3000"
