@@ -73,7 +73,15 @@ EMULATOR_CONSOLE_URL=http://127.0.0.1:3000 ./gradlew test
 ```
 
 Open <http://127.0.0.1:3000>. A target named `Test emulator <container id>` appears, with this run's credentials and
-certificate already filled in, and disappears when the emulator stops. To inspect a test, set the variable in your IDE's
+certificate already filled in, and disappears when the emulator stops.
+
+The screenshots below were taken while `bootTestRun` was running and three orders had been posted. The bucket holds the
+three orders the service stored, and the queue holds the three announcements it sent.
+
+![The orders bucket in Emulator Console, showing three order objects](docs/images/console-s3-orders.png)
+
+![The order-events queue in Emulator Console, showing three available messages](docs/images/console-sqs-order-events.png)
+ To inspect a test, set the variable in your IDE's
 run configuration and put a breakpoint after the call you want to look at. Stop the console with `docker compose down`.
 
 Already running Emulator Console some other way? Point `EMULATOR_CONSOLE_URL` at it instead and skip `compose.yaml`; the
@@ -91,6 +99,7 @@ Only a console on `localhost` is accepted, and if none answers the test carries 
 | `src/test/java/com/seelantech/orders/OrdersApiTest.java` | End-to-end tests through HTTP, S3 and SQS |
 | `src/test/java/com/seelantech/orders/TestOrdersApplication.java` | Entry point behind `bootTestRun` |
 | `compose.yaml` | Optional: Emulator Console on its own |
+| `docs/images/` | Screenshots used by this README |
 
 ## Versions
 
