@@ -8,11 +8,6 @@ version = '0.0.1-SNAPSHOT'
 
 repositories {
     mavenCentral()
-    maven {
-        url = 'https://central.sonatype.com/repository/maven-snapshots/'
-        content { includeGroup 'com.seelantech' }
-        mavenContent { snapshotsOnly() }
-    }
 }
 
 java {
@@ -32,7 +27,7 @@ dependencies {
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.springframework.boot:spring-boot-testcontainers'
-    testImplementation 'com.seelantech:testcontainers-emulator:0.1.1-SNAPSHOT'
+    testImplementation 'com.seelantech:testcontainers-emulator:0.1.1'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
